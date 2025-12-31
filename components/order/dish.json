@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_order_dishes",
+  "info": {
+    "name": "item",
+    "icon": "hamburger"
+  },
+  "options": {},
+  "attributes": {
+    "dish": {
+      "model": "dish"
+    },
+    "number": {
+      "type": "integer"
+    }
+  }
+}

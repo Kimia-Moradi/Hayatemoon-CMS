@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "name": "payment"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true
+  },
+  "attributes": {
+    "price": {
+      "type": "integer"
+    },
+    "done": {
+      "type": "boolean"
+    },
+    "user": {
+      "via": "payments",
+      "plugin": "users-permissions",
+      "model": "user"
+    }
+  }
+}

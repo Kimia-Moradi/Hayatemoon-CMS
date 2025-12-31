@@ -1,0 +1,216 @@
+{
+  "kind": "collectionType",
+  "collectionName": "restaurants",
+  "info": {
+    "name": "restaurant"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "owner": {
+      "plugin": "users-permissions",
+      "model": "user"
+    },
+    "dishes": {
+      "via": "restaurant",
+      "collection": "dish"
+    },
+    "image": {
+      "model": "file",
+      "via": "related",
+      "allowedTypes": [
+        "images"
+      ],
+      "plugin": "upload",
+      "required": false
+    },
+    "factors": {
+      "collection": "factor",
+      "via": "restaurant"
+    },
+    "offPrice": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 100
+    },
+    "orders": {
+      "collection": "order",
+      "via": "restaurant"
+    },
+    "rate": {
+      "type": "float",
+      "max": 5
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "fastfood",
+        "cafe",
+        "restaurant",
+        "iranian_food",
+        "turkish_food"
+      ]
+    },
+    "working_hour_from": {
+      "type": "time",
+      "required": true
+    },
+    "working_hour_to": {
+      "type": "time",
+      "required": true
+    },
+    "covered_area": {
+      "type": "component",
+      "repeatable": false,
+      "component": "address.area"
+    },
+    "admins": {
+      "plugin": "users-permissions",
+      "collection": "user"
+    },
+    "city": {
+      "type": "enumeration",
+      "enum": [
+        "Galanta",
+        "Ankara",
+        "Istanbul"
+      ]
+    },
+    "neighborhood": {
+      "type": "enumeration",
+      "enum": [
+        "Galanta",
+        "Ankara",
+        "Istanbul"
+      ]
+    },
+    "address": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "menu.categories"
+    },
+    "least_buy": {
+      "type": "integer"
+    },
+    "delivery_time": {
+      "type": "string"
+    },
+    "rate_bad": {
+      "type": "integer"
+    },
+    "rate_avg": {
+      "type": "integer"
+    },
+    "rate_good": {
+      "type": "integer"
+    },
+    "food_quality": {
+      "type": "decimal"
+    },
+    "recommended": {
+      "type": "boolean",
+      "default": false
+    },
+    "IDCardImage": {
+      "model": "file",
+      "via": "related",
+      "allowedTypes": [
+        "images"
+      ],
+      "plugin": "upload",
+      "required": false
+    },
+    "ProductionLicenseImage": {
+      "model": "file",
+      "via": "related",
+      "allowedTypes": [
+        "images"
+      ],
+      "plugin": "upload",
+      "required": false
+    },
+    "BuildingPermitsImage": {
+      "model": "file",
+      "via": "related",
+      "allowedTypes": [
+        "images"
+      ],
+      "plugin": "upload",
+      "required": false
+    },
+    "HealthLicenseImage": {
+      "model": "file",
+      "via": "related",
+      "allowedTypes": [
+        "images"
+      ],
+      "plugin": "upload",
+      "required": false
+    },
+    "IDCard": {
+      "type": "enumeration",
+      "enum": [
+        "wait",
+        "reject",
+        "confirm"
+      ],
+      "default": "wait"
+    },
+    "ProductionLicense": {
+      "type": "enumeration",
+      "enum": [
+        "wait",
+        "reject",
+        "confirm"
+      ],
+      "default": "wait"
+    },
+    "BuildingPermits": {
+      "type": "enumeration",
+      "enum": [
+        "wait",
+        "reject",
+        "confirm"
+      ],
+      "default": "wait"
+    },
+    "HealthLicense": {
+      "type": "enumeration",
+      "enum": [
+        "wait",
+        "reject",
+        "confirm"
+      ],
+      "default": "wait"
+    },
+    "IDCardRejectReason": {
+      "type": "string"
+    },
+    "ProductionLicenseRejectReason": {
+      "type": "string"
+    },
+    "BuildingPermitsRejectReason": {
+      "type": "string"
+    },
+    "HealthLicenseRejectReason": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    }
+  }
+}

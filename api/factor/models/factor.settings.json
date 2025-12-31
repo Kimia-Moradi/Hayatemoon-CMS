@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "factors",
+  "info": {
+    "name": "factor"
+  },
+  "options": {
+    "increments": true,
+    "timestamps": true
+  },
+  "attributes": {
+    "restaurant": {
+      "via": "factors",
+      "model": "restaurant"
+    },
+    "paid": {
+      "type": "boolean"
+    },
+    "orders": {
+      "collection": "order"
+    },
+    "price": {
+      "type": "integer"
+    }
+  }
+}
